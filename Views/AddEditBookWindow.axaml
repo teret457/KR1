@@ -1,0 +1,79 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:LibraryApp.ViewModels"
+        mc:Ignorable="d"
+        d:DesignWidth="520"
+        d:DesignHeight="640"
+        x:Class="LibraryApp.Views.AddEditBookWindow"
+        x:DataType="vm:AddEditBookViewModel"
+        Title="Карточка книги"
+        Width="520"
+        Height="640"
+        MinWidth="460"
+        MinHeight="560">
+    <Grid Margin="20"
+          RowDefinitions="Auto,*"
+          RowSpacing="12">
+        <TextBlock Classes="sectionTitle" Text="Параметры книги" />
+
+        <Border Classes="card" Grid.Row="1">
+            <StackPanel Spacing="10">
+                <TextBlock Text="{Binding ErrorMessage}"
+                           Foreground="#B7373A"
+                           FontWeight="SemiBold" />
+
+                <TextBlock Classes="fieldLabel" Text="Название" />
+                <TextBox Watermark="Введите название"
+                         Text="{Binding Book.Title, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock Classes="fieldLabel" Text="Автор" />
+                <ComboBox SelectedItem="{Binding Book.Author}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding LastName}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                    <ComboBox.ItemsSource>
+                        <Binding Path="Authors" />
+                    </ComboBox.ItemsSource>
+                </ComboBox>
+
+                <TextBlock Classes="fieldLabel" Text="Жанр" />
+                <ComboBox SelectedItem="{Binding Book.Genre}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                    <ComboBox.ItemsSource>
+                        <Binding Path="Genres" />
+                    </ComboBox.ItemsSource>
+                </ComboBox>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0" Spacing="4">
+                        <TextBlock Classes="fieldLabel" Text="Год" />
+                        <TextBox Watermark="Например: 2023" Text="{Binding Book.PublishYear}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="4">
+                        <TextBlock Classes="fieldLabel" Text="Количество" />
+                        <TextBox Watermark="На складе" Text="{Binding Book.QuantityInStock}" />
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Classes="fieldLabel" Text="ISBN" />
+                <TextBox Watermark="Международный номер" Text="{Binding Book.ISBN}" />
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Spacing="8"
+                            Margin="0,8,0,0">
+                    <Button Content="Сохранить" Command="{Binding SaveCommand}" />
+                    <Button Classes="secondary" Content="Отмена" Command="{Binding CancelCommand}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

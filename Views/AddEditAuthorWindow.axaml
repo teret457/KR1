@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:LibraryApp.ViewModels"
+        mc:Ignorable="d"
+        d:DesignWidth="460"
+        d:DesignHeight="460"
+        x:Class="LibraryApp.Views.AddEditAuthorWindow"
+        x:DataType="vm:AddEditAuthorViewModel"
+        Title="Карточка автора"
+        Width="460"
+        Height="460"
+        MinWidth="420"
+        MinHeight="420">
+    <Grid Margin="20"
+          RowDefinitions="Auto,*"
+          RowSpacing="12">
+        <TextBlock Classes="sectionTitle" Text="Данные автора" />
+
+        <Border Classes="card" Grid.Row="1">
+            <StackPanel Spacing="10">
+                <TextBlock Classes="fieldLabel" Text="Имя" />
+                <TextBox Watermark="Введите имя"
+                         Text="{Binding Author.FirstName, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock Classes="fieldLabel" Text="Фамилия" />
+                <TextBox Watermark="Введите фамилию"
+                         Text="{Binding Author.LastName, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock Classes="fieldLabel" Text="Дата рождения" />
+                <DatePicker SelectedDate="{Binding Author.BirthDate}" />
+
+                <TextBlock Classes="fieldLabel" Text="Страна" />
+                <TextBox Watermark="Страна"
+                         Text="{Binding Author.Country, UpdateSourceTrigger=PropertyChanged}" />
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Spacing="8"
+                            Margin="0,8,0,0">
+                    <Button Content="Сохранить" Command="{Binding SaveCommand}" />
+                    <Button Classes="secondary" Content="Отмена" Command="{Binding CancelCommand}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

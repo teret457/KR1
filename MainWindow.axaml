@@ -1,0 +1,121 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:LibraryApp.ViewModels"
+        mc:Ignorable="d"
+        d:DesignWidth="1180"
+        d:DesignHeight="760"
+        x:Class="LibraryApp.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="LibraryApp"
+        Width="1180"
+        Height="760"
+        MinWidth="980"
+        MinHeight="620">
+    <Grid Margin="22"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="16">
+
+        <Border Classes="card" Grid.Row="0">
+            <Grid RowDefinitions="Auto,Auto"
+                  RowSpacing="14"
+                  ColumnDefinitions="*,Auto"
+                  ColumnSpacing="12">
+                <StackPanel Spacing="4" Grid.Column="0">
+                    <TextBlock Classes="header" Text="Каталог библиотеки" />
+                    <TextBlock Classes="subtle" Text="Управление фондом, авторами и жанрами" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            VerticalAlignment="Top">
+                    <Button Classes="secondary"
+                            Content="Авторы"
+                            Click="OnManageAuthors" />
+                    <Button Classes="secondary"
+                            Content="Жанры"
+                            Click="OnManageGenres" />
+                </StackPanel>
+
+                <Grid Grid.Row="1"
+                      Grid.ColumnSpan="2"
+                      ColumnDefinitions="2*,1.2*,1.2*,Auto,Auto,Auto"
+                      ColumnSpacing="10">
+                    <TextBox Grid.Column="0"
+                             Watermark="Поиск по названию"
+                             Text="{Binding SearchTitle, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <ComboBox Grid.Column="1"
+                              SelectedItem="{Binding SelectedAuthor}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding LastName}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                        <ComboBox.ItemsSource>
+                            <Binding Path="Authors" />
+                        </ComboBox.ItemsSource>
+                    </ComboBox>
+
+                    <ComboBox Grid.Column="2"
+                              SelectedItem="{Binding SelectedGenre}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                        <ComboBox.ItemsSource>
+                            <Binding Path="Genres" />
+                        </ComboBox.ItemsSource>
+                    </ComboBox>
+
+                    <Button Grid.Column="3"
+                            Name="AddBookButton"
+                            Content="+ Книга"
+                            Click="OnAddBook" />
+                    <Button Grid.Column="4"
+                            Name="EditBookButton"
+                            Classes="secondary"
+                            Content="Изменить"
+                            Click="OnEditBook" />
+                    <Button Grid.Column="5"
+                            Name="DeleteBookButton"
+                            Classes="destructive"
+                            Content="Удалить"
+                            Click="OnDeleteBook" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Border Classes="card" Grid.Row="1" Padding="10">
+            <DataGrid x:Name="BooksDataGrid"
+                      ItemsSource="{Binding Books}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="2*" />
+                    <DataGridTextColumn Header="Автор" Binding="{Binding Author.LastName}" Width="*" />
+                    <DataGridTextColumn Header="Жанр" Binding="{Binding Genre.Name}" Width="*" />
+                    <DataGridTextColumn Header="Год" Binding="{Binding PublishYear}" Width="0.7*" />
+                    <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="1.3*" />
+                    <DataGridTextColumn Header="Кол-во" Binding="{Binding QuantityInStock}" Width="0.8*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Border Classes="card" Grid.Row="2" Padding="14,10">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <TextBlock Classes="badge"
+                           Text="{Binding BookCount, StringFormat='Книг в каталоге: {0}'}" />
+                <TextBlock Grid.Column="1"
+                           Classes="subtle"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis"
+                           Text="{Binding DatabasePath}" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
